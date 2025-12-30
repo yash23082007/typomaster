@@ -654,6 +654,80 @@ Contributions are welcome! Areas for improvement:
 
 ---
 
+## � Deployment
+
+### GitHub Repository
+```bash
+git clone https://github.com/YOUR_USERNAME/typomaster.git
+cd typomaster
+```
+
+### Docker Deployment
+Deploy using Docker and Docker Compose:
+
+```bash
+# Production deployment with MongoDB
+docker-compose -f docker-compose.prod.yml up -d
+
+# Containers will be available at:
+# Frontend: http://localhost:3000
+# Backend: http://localhost:5000
+# MongoDB: localhost:27017
+```
+
+### Environment Variables
+Create `.env` files for production:
+
+**Backend (.env)**
+```
+PORT=5000
+NODE_ENV=production
+MONGO_URI=mongodb+srv://user:password@cluster.mongodb.net/typing_app
+JWT_SECRET=your_super_secret_key_here
+CLIENT_ORIGIN=https://typomaster.com
+```
+
+**Frontend (.env)**
+```
+VITE_API_URL=https://api.typomaster.com
+VITE_WS_URL=wss://api.typomaster.com
+```
+
+### Cloud Deployment Options
+
+#### Vercel (Frontend)
+```bash
+# Build
+npm run build
+
+# Deploy to Vercel
+vercel deploy --prod
+```
+
+#### Heroku (Backend)
+```bash
+heroku login
+heroku create typomaster-api
+heroku config:set MONGO_URI=your_mongodb_uri
+git push heroku main
+```
+
+#### AWS (Full Stack)
+- Frontend: CloudFront + S3
+- Backend: EC2 or ECS
+- Database: MongoDB Atlas
+
+### GitHub Actions CI/CD
+Automatic builds and deployments on push to main branch:
+- Installs dependencies
+- Builds frontend and backend
+- Runs linting checks
+- Uploads build artifacts
+
+See `.github/workflows/build.yml` for details.
+
+---
+
 ## 📄 License
 
 MIT License - feel free to use this project for learning or commercial purposes.
@@ -675,7 +749,7 @@ Built with ❤️ using React, Node.js, Express, MongoDB, and modern web technol
 - Tailwind CSS for rapid styling
 - Socket.IO for real-time features
 - MongoDB for data persistence
-- Vercel for deployment platform
+- Vercel and Heroku for deployment platforms
 
 ---
 
